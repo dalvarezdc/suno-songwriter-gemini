@@ -1,5 +1,5 @@
 {
   "name": "suno-songwriter",
   "version": "1.0.1",
-  "description": "A Gemini CLI extension that provides the suno-songwriter skill for enriching AI music prompts."
+  "description": "Agent Skills (agentskills.io) for Suno lyric formatting and conceptual album design — client-agnostic; optional Gemini CLI extension packaging."
 }

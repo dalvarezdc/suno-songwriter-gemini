@@ -1,9 +1,12 @@
-# Suno Songwriter Extension
+# Suno Songwriter (Gemini CLI packaging)
 
-This extension provides two primary skills for AI music creation:
+This repository provides **Agent Skills** that work with any skills-compatible agent. `gemini-extension.json` and this file only help **Gemini CLI** discover the same skills; they do not make the skills Gemini-only.
 
-1.  **suno-songwriter**: Specialized in formatting and enriching lyrics with technical Suno AI tags ([Verse], (ad-libs), etc.). Use when the user has raw lyrics or needs to finalize a song prompt.
-2.  **album-concept-designer**: A creative director for building complex conceptual albums. It handles world-building, storyline, tracklists, and narrative track specs. 
+## Skills
 
-### Workflow Integration
-The `album-concept-designer` handles the creative conceptualization and raw lyric generation. It then hands off the technical formatting to the `suno-songwriter` skill. 
+1. **suno-songwriter** — Format and enrich lyrics with Suno AI tags (`[Verse]`, `(ad-libs)`, etc.). Use when the user has raw lyrics or needs a finalized song prompt.
+2. **album-concept-designer** — Conceptual albums: world-building, storyline, tracklists, and narrative track specs.
+
+### Workflow
+
+`album-concept-designer` handles conceptualization and raw lyric generation, then hands off technical formatting to `suno-songwriter`.

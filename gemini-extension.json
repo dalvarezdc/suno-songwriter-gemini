@@ -1,6 +1,6 @@
 {
   "name": "suno-songwriter",
   "version": "1.0.1",
-  "description": "A Gemini CLI extension that provides the suno-songwriter skill for enriching AI music prompts.",
+  "description": "Optional Gemini CLI packaging for client-agnostic Agent Skills: suno-songwriter (Suno-ready lyric formatting) and album-concept-designer (album bibles and track specs).",
   "contextFileName": "GEMINI.md"
 }
