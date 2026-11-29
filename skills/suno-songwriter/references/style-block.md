@@ -118,10 +118,10 @@ indie pop, female vocals, 95 BPM, melancholic, soft acoustic, light reverb
 
 Do **not** include Exclude in normal Style output.
 
-When warranted, output a **separate** block for Suno's Exclude Styles field:
+When warranted, add a **separate** paste-ready block. Put the label `Exclude Styles:` **outside** the fence. Inside the fence: exclusions only (no heading).
 
-```
 Exclude Styles:
+```
 autotune, trap hi-hats, heavy metal
 ```
 

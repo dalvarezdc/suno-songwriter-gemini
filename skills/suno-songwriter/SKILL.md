@@ -23,10 +23,35 @@ You will receive **user-provided lyrics and style preferences** as input. Your r
 2. **Style preferences** (genre, mood, vocal type, tempo, etc.)
 3. **Optional structural guidance** (verse/chorus indication, energy flow)
 
-### What You Must Output:
-1. **Song Title** [inside code block]
-2. **Style** [inside code block]: default **hybrid** mode (identity + arrangement arc). Hard max **1000** characters; aim **under 950**. Do **not** include Exclude unless the user asked or a prior run needs a targeted fix. Modes and templates: [references/style-block.md](references/style-block.md).
-3. **Enriched Lyrics** [inside code block]: user's lyrics + meta tags + structure labels. Hard max **5000** characters; aim **under 3000**. Trim tags before cutting user words if over budget.
+### What You Must Output
+
+Always return **three paste-ready code blocks** (plus a fourth only when Exclude is warranted). Use short labels **outside** the fences so the user knows which Suno field to paste into. **Never put field names inside the code blocks.**
+
+**Critical copy-paste rule:** Inside each fenced block, include **only** the text that belongs in that Suno field. Do **not** write `Song Title`, `Title`, `Style`, `Style Block`, `Lyrics`, `Enriched Lyrics`, `Raw Lyrics`, or `Exclude Styles` inside the fences. Those words are labels only, outside the blocks.
+
+Skeleton (labels outside; content inside):
+
+Title:
+```
+{paste-ready title only}
+```
+
+Style:
+```
+{paste-ready style only; default hybrid; hard max 1000 chars, aim under 950}
+```
+
+Lyrics:
+```
+{paste-ready enriched lyrics only; hard max 5000 chars, aim under 3000}
+```
+
+Exclude Styles (omit unless the user asked or a prior run needs a targeted fix):
+```
+{paste-ready exclusions only; no heading line inside the block}
+```
+
+Style modes and templates: [references/style-block.md](references/style-block.md).
 
 ## Core Principle: Preserve + Enhance
 
@@ -89,9 +114,10 @@ For full examples and pitfalls, read [references/formatting-brackets.md](referen
 
 ## Quality Checks Before Output
 
+- **Paste-ready blocks**: Labels (`Title` / `Style` / `Lyrics` / optional `Exclude Styles`) sit outside fences; code blocks contain no field-name words
 - **Lyrics Preserved**: User's exact words maintained; no invented extra sections unless requested
 - **Anti-Cliché**: No EN/ES Hall of Fame words, banned phrases, English-to-Spanish calques, lazy rhyme loops, or em dashes (`—`) introduced by you; reduced-list words scarce or absent
-- **Proper Structure**: Clear section labels with bracket notation
+- **Proper Structure**: Clear section labels with bracket notation inside the Lyrics block only (e.g. `[Verse]`, `[Chorus]`)
 - **Vocal Variety**: Different tags for verse vs. chorus
 - **Energy Progression**: Logical flow from low to high energy
 - **Style Consistency**: Default hybrid Style matches lyrical mood; under 950 chars when possible (hard max 1000); no Exclude unless warranted
@@ -104,25 +130,28 @@ For full examples and pitfalls, read [references/formatting-brackets.md](referen
 
 **User Provides:**
 ```
-LYRICS:
 Staring at the ceiling at 3 AM
 Thoughts racing through my head again
 Why can't I just let it go
 Why can't I just let you go
 
-STYLE:
 Indie pop, emotional, female vocals, 95 BPM, melancholic but hopeful
 ```
 
 **Your Output:**
 
-**Style Block (hybrid):**
+Title:
+```
+3 AM Ceiling
+```
+
+Style:
 ```
 Indie dream-pop, emotional female vocal, ~95 BPM.
 Starts intimate and dry with soft guitar and pads under the verse; pre-chorus tightens; chorus opens with light harmonies and gentle reverb; outro fades on pads.
 ```
 
-**Enriched Lyrics:**
+Lyrics:
 ```
 [Intro]
 [Soft Vocal]
@@ -152,4 +181,4 @@ Why can't I just let you go
 [Synth pad sustain]
 ```
 
-Only the user's four lines appear as sung text; everything else is structure/meta tags.
+Only the user's four lines appear as sung text; everything else in the Lyrics block is structure/meta tags. No Exclude Styles block in this example (not needed).

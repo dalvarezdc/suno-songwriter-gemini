@@ -38,27 +38,41 @@ Once the concept is approved, generate the following directory structure and fil
 ### Phase 3: Track-by-Track Execution
 For each track on the tracklist, help the user design a detailed track specification file in `[Album_Name]/tracks/[XX-track-name].md`.
 
-**Track File Template:**
-```markdown
-# Track XX: [Title]
+**Track file rules for paste-ready fields:**
+- Put `Title:`, `Style:`, and `Lyrics:` labels **outside** fenced code blocks.
+- Inside each fence: **only** the pasteable value. Never write `Song Title`, `Title`, `Style`, `Lyrics`, `Raw Lyrics`, or `Exclude Styles` inside the fences.
+- Style: hybrid default (identity + arrangement arc), consistent with album Musical Identity; aim under 950 characters (hard max 1000); no Exclude unless requested.
+- Lyrics here are **raw** (pre-enrichment); aim under 3000 characters. After handoff, `suno-songwriter` returns the final enriched Lyrics block (hard max 5000 including tags).
+
+**Track File Template** (write this shape into the track file; inner fences are the paste-ready values):
+
+````markdown
+# Track XX: Concrete Track Title
 
 ## Meta Information
-- **Type:** [e.g., Narrative Intro, Character Reveal, Climactic Battle]
-- **Mood:** [e.g., Anxious, Triumphant, Melancholic]
-- **Narrative Context:** [How this track advances the story]
-- **Vocal Dynamic:** [Which characters sing, vocal styles, duets/harmonies]
+- **Type:** Narrative Intro / Character Reveal / etc.
+- **Mood:** Anxious / Triumphant / etc.
+- **Narrative Context:** How this track advances the story
+- **Vocal Dynamic:** Who sings, vocal styles, duets/harmonies
 
 ## Suno AI Prompt
 
-### Song Title
-`[Title]`
-
-### Style
-`[Hybrid default: short genre/vocal/tempo identity + arrangement arc for this track, consistent with the album Musical Identity. Aim under 950 characters (hard max 1000). Do not include Exclude unless requested. See suno-songwriter style modes when handing off.]`
-
-### Raw Lyrics
-`[The raw lyrics you generate based on the narrative context. Aim under 3000 characters before enrichment (Suno lyrics hard max 5000 including tags).]`
+Title:
 ```
+Concrete Track Title
+```
+
+Style:
+```
+Genre/subgenre, vocal identity, tempo feel.
+Starts ...; verse ...; chorus ...; bridge or final lift ...; outro ...
+```
+
+Lyrics:
+```
+Raw lyric lines for this track only
+```
+````
 
 ## Anti-Cliché Lyric & Title Policy
 
