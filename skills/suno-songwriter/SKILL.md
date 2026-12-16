@@ -99,6 +99,9 @@ AI lyric defaults (Suno, Udio, ChatGPT-style songwriting) lean on dramatic, abst
 - `[square brackets]` = meta / structure / instruments / vocal direction (**not sung**)
 - `(parentheses)` = ad-libs / vocalizations (**will be sung**)
 - NEVER put instrumentals in parentheses (Suno will sing them); use `[Guitar strumming]` instead
+- **No foley / cinematic SFX in `[square brackets]`:** Suno ignores non-musical ambient or foley cues (`[Water rushing]`, `[Footsteps]`, `[Radio static]`, `[Wrench clank]`). Keep `[square brackets]` strictly for musical, instrumental, vocal, and structural directions.
+- **Multi-character speaker cues:** Never put bare unbracketed names (`Elias:`, `Vespera:`) in `Lyrics` (Suno can accidentally sing them). Always put **character name and Male/Female voice inside `[square brackets]`** (e.g., `[Mara - Fierce Female Alto]`, `[Elias - Male Spoken]`).
+- **Standalone `[Instrumental]` sections:** Use dedicated `[Instrumental]` blocks (such as a post-intro heavy riff drop or mid-song `[Guitar Solo]` / `[Cello Solo]` with optional vocal accents like `[Fierce Female Scream]`) for dynamic pacing and breathing room.
 - `{curly braces}` appear only in skill templates, never in Suno output
 
 For full examples and pitfalls, read [references/formatting-brackets.md](references/formatting-brackets.md) when placing tags or ad-libs.
@@ -123,7 +126,8 @@ For full examples and pitfalls, read [references/formatting-brackets.md](referen
 - **Style Consistency**: Default hybrid Style matches lyrical mood; under 950 chars when possible (hard max 1000); no Exclude unless warranted
 - **Lyrics Length**: Under 3000 chars when possible (hard max 5000)
 - **No Conflicts**: No contradictory tags (e.g., "slow" + "high energy")
-- **Format Correct**: `[Square brackets]` for meta; `(parentheses)` for sung ad-libs only
+- **Format Correct**: `[Square brackets]` for meta; `(parentheses)` for sung ad-libs only; zero foley/SFX bracket tags; multi-voice cues use `[Character Name - Male/Female Voice]` inside `[square brackets]`
+- **Dynamic Pacing**: Dedicated `[Instrumental]` blocks used where the arrangement needs riff drops, solos, or instrumental breathing room
 - **Tag Economy**: 2-3 tags maximum per section
 
 ## Example: Full Enrichment Process
